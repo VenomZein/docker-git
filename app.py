@@ -1,4 +1,5 @@
 from flask import Flask, jsonify, request
+import os
 
 app = Flask(__name__)
 
@@ -24,5 +25,11 @@ def delete_todo(todo_id):
 def health():
     return jsonify({"status": "ok"})
 
+@app.route("/config", methods=["GET"])
+def config():
+    return jsonify({"app_name": os.environ.get("APP_NAME", "unnamed-app")})
+
+
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    debug_mode = os.environ.get("FLASK_DEBUG", "false").lower() == "true"
+    app.run(host="0.0.0.0", port=5000, debug=debug_mode)
