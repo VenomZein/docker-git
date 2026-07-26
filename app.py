@@ -10,20 +10,19 @@ next_id = 1
 def get_todos():
     return jsonify(todos)
 
-@app.route("/todos", methods=["POST"])
+@app.route("/todos", methods= ["POST"])
 def add_todo():
-    global next_id
-    data = request.get_json()
-    todo = {"id": next_id, "task": data["task"], "done": False}
-    todos.append(todo)
-    next_id += 1
-    return jsonify(todo), 201
+    return "TODO"
 
 @app.route("/todos/<int:todo_id>", methods=["DELETE"])
 def delete_todo(todo_id):
     global todos
     todos = [t for t in todos if t["id"] != todo_id]
     return "", 204
+
+@app.route("/health", methods=["GET"])
+def health():
+    return jsonify({"status": "ok"})
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)
